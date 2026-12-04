@@ -2,10 +2,10 @@
   "updated": "2026-12-04",
   "how_to_add": "Add one object per newly released lesson to the lessons array. id must be unique. subject must be one of: Physics, Chemistry, Math, Arabic, English. dur is minutes. split=true turns the lesson into two tasks (concept + homework).",
   "sources": {
-    "Physics (Nawar Academy)": "6 found, 6 new",
-    "Chemistry (Ednuva)": "1 found, 1 new",
-    "Math (Mr. Fady Nabil)": "24 found, 24 new",
-    "English (Mr. El-Englishawy)": "27 found, 27 new"
+    "Physics (Nawar Academy)": "6 found, 0 new",
+    "Chemistry (Ednuva)": "1 found, 0 new",
+    "Math (Mr. Fady Nabil)": "24 found, 0 new",
+    "English (Mr. El-Englishawy)": "27 found, 0 new"
   },
   "lessons": [
     {
