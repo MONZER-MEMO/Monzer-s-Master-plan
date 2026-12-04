@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monzer's Master Plan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#0f1722;--panel:#172131;--panel2:#1f2c42;--line:#2c3d58;--tx:#e6edf6;--mut:#8fa1ba;--phy:#38bdf8;--mat:#a78bfa;--che:#34d399;--ara:#fbbf24;--eng:#fb7185;color-scheme:dark;box-sizing:border-box}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Cairo,system-ui,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:16px}
+h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.3px}
+.sub{color:var(--mut);font-size:13px}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.prog{flex:1;min-width:250px;max-width:480px}
+.pct{font-size:34px;font-weight:800;line-height:1}
+.bar{display:flex;height:12px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;transition:width .4s}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;align-items:center}
+button,input,select{font:inherit;color:var(--tx)}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.btn:hover{border-color:var(--mut)}
+.btn.pri{background:var(--phy);border-color:var(--phy);color:#06121c;font-weight:600}
+.btn.on{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+.btn.dng{color:#fda4af}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.chip{border-left:4px solid var(--c,var(--mut))}
+:focus-visible{outline:2px solid var(--phy);outline-offset:2px}
+.in{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-width:0}
+.grow{flex:1}
+.nav{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-weight:600}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media(max-width:900px){.week{grid-template-columns:1fr}}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;min-height:120px}
+.day.dim{opacity:.4}
+.day.rest{background:repeating-linear-gradient(135deg,var(--panel),var(--panel) 10px,#141d2c 10px,#141d2c 20px)}
+.day h3{margin:0 0 4px;font-size:14px;display:flex;justify-content:space-between;gap:6px}
+.day h3 span{color:var(--mut);font-weight:400;font-size:12px}
+.lane{border-radius:8px;padding:6px;margin-top:6px;font-size:12px}
+.lane.a{background:#2a2518}.lane.n{background:#1b1f3d}
+.lane.off{background:#251624;border:1px dashed var(--eng)}
+.lane small{display:block;color:var(--mut);margin-bottom:2px}
+.task{display:flex;gap:6px;align-items:flex-start;padding:5px 6px;margin-top:4px;background:var(--panel2);border-left:4px solid var(--c);border-radius:6px;cursor:pointer}
+.task input{margin-top:4px;accent-color:var(--c)}
+.task b{font-weight:600;display:block;line-height:1.3}
+.task em{font-style:normal;color:var(--mut);font-size:11px}
+.task.done b{text-decoration:line-through;opacity:.5}
+.mon{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mh{text-align:center;color:var(--mut);font-size:12px}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:72px;padding:5px;cursor:pointer;font-size:12px;text-align:left}
+.cell.x{opacity:.3;cursor:default}
+.cell.rest{background:#141d2c}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:1px 2px 0 0;background:var(--c)}
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:12px}
+.card h4{margin:0}
+.card a{color:var(--c);font-size:12px;word-break:break-all}
+.imp{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 10px;background:var(--panel);border-left:4px solid var(--c);border-radius:6px;margin-top:4px}
+#toasts{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;z-index:50;max-width:calc(100% - 24px)}
+.toast{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--che);padding:8px 12px;border-radius:8px;font-size:13px;box-shadow:0 6px 20px #0008}
+.toast.warn{border-left-color:var(--ara)}.toast.info{border-left-color:var(--phy)}
+dialog{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:18px;width:min(520px,94vw)}
+dialog::backdrop{background:#000a}
+dialog label{display:block;margin-top:10px;font-size:13px;color:var(--mut)}
+dialog .in{width:100%;margin-top:3px}
+.bdg{display:inline-block;font-style:normal;font-size:10px;font-weight:600;color:#06121c;background:var(--c);border-radius:4px;padding:0 5px;margin-bottom:2px}
+.phases{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ph{flex:1;min-width:130px;background:var(--panel);border-left:4px solid var(--c);border-radius:8px;padding:6px 10px;font-size:12px;display:flex;flex-direction:column}
+.ph b{font-size:13px}.ph span{color:var(--mut)}
+.subj{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.mod{display:grid;grid-template-columns:1fr auto;gap:3px 8px;margin-top:10px;font-size:13px;align-items:center}
+.mod .bar{grid-column:1/3;height:6px;margin:0}
+.tag{font-style:normal;font-size:11px;border:1px solid var(--c);color:var(--c);border-radius:99px;padding:0 8px}
+.tag.ok{background:var(--c);color:#06121c}
+textarea.in{width:100%;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.st{display:flex;gap:6px;align-items:flex-start;margin-top:8px;font-size:12px}
+.sd{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none;background:var(--mut)}
+.sd.ok{background:var(--che)}.sd.err{background:#f87171}.sd.busy{background:var(--phy);animation:pl 1s infinite}
+@keyframes pl{50%{opacity:.3}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Monzer's Master Plan</h1>
+      <div class="sub" id="meta"></div>
+    </div>
+    <div class="prog">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="pct" id="pct">0%</span><span class="sub" id="pcs"></span></div>
+      <div class="bar" id="bar"></div>
+    </div>
+  </div>
+  <div class="ctl noprint" id="ctl"></div>
+  <div id="main"></div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<dialog id="dlg">
+  <h3 style="margin:0">Add single task</h3>
+  <label>Session name<input class="in" id="fN" placeholder="e.g. Physics Ch.2 · Lesson 1"></label>
+  <label>Subject<select class="in" id="fS"></select></label>
+  <label>Module or chapter<input class="in" id="fM" placeholder="e.g. Chapter 2"></label>
+  <label>Duration (minutes)<input class="in" id="fD" type="number" min="15" max="240" value="120"></label>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="fA" checked> Split into Study + Homework tasks</label>
+  <div class="row">
+    <button class="btn" id="fC">Cancel</button><button class="btn pri" id="fOK">Add to Queue</button>
+  </div>
+</dialog>
+
+<dialog id="wDlg">
+  <h3 style="margin:0">Platform Sync / Manual Import</h3>
+  <p class="sub">Sync platform sessions or paste exact lesson names below to add them straight to your schedule.</p>
+  <label>Target Subject<select class="in" id="wSubj"></select></label>
+  <label>Paste released lessons (one per line)<textarea class="in" id="wT" rows="5" spellcheck="false" placeholder="Physics Ch.2 · Lesson 2 (Magnetic Field of Coil) | 120 min | Chapter 2"></textarea></label>
+  <div class="row">
+    <button class="btn" data-a="close" data-v="wDlg">Cancel</button>
+    <button class="btn pri" id="wSyncBtn">Import Sessions</button>
+  </div>
+</dialog>
+
+<dialog id="xDlg">
+  <h3 style="margin:0">Export Backup (JSON)</h3>
+  <p class="sub">Copy this text to keep your progress synced across devices.</p>
+  <textarea class="in" id="xTx" rows="9" readonly spellcheck="false"></textarea>
+  <div class="row"><button class="btn" data-a="close" data-v="xDlg">Close</button></div>
+</dialog>
+
+<dialog id="iDlg">
+  <h3 style="margin:0">Import progress from the old site</h3>
+  <p class="sub">On the old page press "Export Backup", copy all of the text, and paste it here once. Your ticked tasks and any lessons you added come across.</p>
+  <textarea class="in" id="iT" rows="9" spellcheck="false" placeholder='{"sessions":[],"done":{},"last":{}}'></textarea>
+  <div class="row">
+    <button class="btn" data-a="close" data-v="iDlg">Cancel</button>
+    <button class="btn pri" id="iOK">Import</button>
+  </div>
+</dialog>
+
+<script>
+const K='monzer-plan-v16-gh';
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const nextSunday=()=>{const d=new Date();d.setHours(0,0,0,0);return addDays(d,(7-d.getDay())%7)};
+let START=nextSunday(); // default: the coming Sunday, change it with the Start date field
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dIdx=d=>Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-START)/864e5);
+const SC={Physics:'var(--phy)',Chemistry:'var(--che)',Math:'var(--mat)',Arabic:'var(--ara)',English:'var(--eng)'};
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Base Curriculum Backlog (Restored Full Chapters & Units) ---------- */
+const SEED=[];
+const sd=(id,title,subject,dur,mod)=>SEED.push({id,title,subject,dur,mod,src:'seed',split:true});
+
+sd('phy-7', 'Physics Ch.1 · Session 7 (Electric Current & DC Circuits)', 'Physics', 120, 'Chapter 1');
+sd('phy-8', 'Physics Ch.1 · Session 8 (Chapter 1 Final Review & HW)', 'Physics', 120, 'Chapter 1');
+sd('phy-2-1', 'Physics Ch.2 · Session 1 (Magnetic Effect of Electric Current)', 'Physics', 120, 'Chapter 2');
+sd('phy-2-2', 'Physics Ch.2 · Session 2 (Magnetic Field of Circular & Solenoid Coil)', 'Physics', 120, 'Chapter 2');
+sd('phy-2-3', 'Physics Ch.2 · Session 3 (Magnetic Force & Torque)', 'Physics', 120, 'Chapter 2');
+sd('phy-2-4', 'Physics Ch.2 · Session 4 (Measuring Instruments)', 'Physics', 120, 'Chapter 2');
+
+for(let n=1;n<=5;n++) sd('chem-1-'+n, `Chemistry Ch.1 · Lecture ${n}`, 'Chemistry', 150, 'Chapter 1');
+for(let n=1;n<=4;n++) sd('chem-2-'+n, `Chemistry Ch.2 · Lecture ${n} (Qualitative & Quantitative Analysis)`, 'Chemistry', 150, 'Chapter 2');
+
+for(let n=1;n<=7;n++) sd('geo-'+n, `Solid Geometry · Session ${n}`, 'Math', 110, 'Solid Geometry');
+sd('geo-rev', 'Solid Geometry · Unit Review Video', 'Math', 110, 'Solid Geometry');
+for(let n=1;n<=4;n++) sd('calc-'+n, `Calculus · Session ${n}`, 'Math', 110, 'Calculus');
+
+for(let n=1;n<=8;n++) sd('ara-'+n, `Arabic · Lecture ${n} (Grammar, Rhetoric, Literature & Novel)`, 'Arabic', 120, 'Lectures');
+
+[[1,5],[2,4],[3,2],[4,1]].forEach(([u,c])=>{
+  for(let l=1;l<=c;l++) for(let s=1;s<=2;s++) sd(`eng-${u}-${l}-${s}`,`English · Unit ${u} · Lecture ${l} · Session ${s}`,'English',60,'Unit '+u);
+});
+
+/* ---------- Teacher platforms (links only; new lessons come from lessons.json) ---------- */
+const PL=[
+{id:'nawar',subject:'Physics',name:'Nawar Academy',url:'https://nawaracademy.com/'},
+{id:'ednuva',subject:'Chemistry',name:'Ednuva · Nasser El-Batal',url:'https://ednuva.com/lectures'},
+{id:'fady',subject:'Math',name:'Mr. Fady Nabil',url:'https://mrfadynabil.com/'},
+{id:'bass',subject:'Arabic',name:'Bassthalk · Mohamed Salah',url:'https://bassthalk.com/userprofile/courses/course/1730'},
+{id:'eng',subject:'English',name:'Mr. El-Englishawy',url:'https://www.mrenglishawy.com/ar/plans/500659'}
+];
+const LESSONS_URL='lessons.json';
+
+const S={sessions:[],done:{},last:{},sched:{},view:'week',wk:new Date(START),monOff:0,f:'All',q:'',busy:false,start:null,lastCheck:0};
+function save(){try{localStorage.setItem(K,JSON.stringify({sessions:S.sessions,done:S.done,last:S.last,sched:S.sched,start:S.start,lastCheck:S.lastCheck}))}catch(e){}}
+function load(){
+  try{
+    const r=localStorage.getItem(K);
+    if(r){
+      const d=JSON.parse(r);
+      S.sessions=d.sessions||[];
+      S.done=d.done||{};
+      S.last=d.last||{};
+      S.sched=d.sched||{};
+      S.lastCheck=d.lastCheck||0;
+      if(d.start){const p=d.start.split('-').map(Number);START=new Date(p[0],p[1]-1,p[2]);S.start=d.start;S.wk=START;}
+    }
+  }catch(e){}
+}
+
+const allSess=()=>SEED.concat(S.sessions);
+const norm=x=>x.trim().toLowerCase();
+
+function toast(msg,type){const t=document.createElement('div');t.className='toast '+(type||'');t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),3400)}
+
+/* ---------- Dynamic Timeline Engine (Starts Wed Nov 25, 2026) ---------- */
+const PRIO=['Physics','Chemistry','Math','Arabic','English'];
+
+function buildSlots(totalSessions){
+  const sl=[];
+  const daysNeeded=Math.max(120, totalSessions * 3 + 45);
+  for(let i=0;i<daysNeeded;i++){
+    const wd=addDays(START,i).getDay();
+    if(wd===5)continue; // Friday Rest
+    
+    sl.push({day:i,b:'a',cap:240});
+    if(wd!==4 && wd!==3){ // Wednesday Night Off for Running
+      sl.push({day:i,b:'n',cap:240});
+    }
+  }
+  return sl;
+}
+
+function plan(){
+  const sessList=allSess();
+  const sl=buildSlots(sessList.length),used=new Set(),tasks=[];
+  const mins=x=>Math.min(Math.max(+x.dur||60,15),240);
+  
+  const q={};PRIO.forEach(p=>q[p]=[]);
+  const mk=(x,kind,at)=>({sid:x.id,id:x.id+':'+kind,title:x.title,subject:x.subject,dur:x.dur,m:mins(x),mod:x.mod||'General',day:at.day,b:at.b,kind,label:kind==='a'?(x.split?'Concept & video':'Study session'):'Homework, worksheet & practice'});
+
+  sessList.forEach(x=>{
+    (q[x.subject]=q[x.subject]||[]).push(x);
+  });
+
+  let k=0;
+  const nextFree=j=>{for(let i=j;i<sl.length;i++)if(!used.has(sl[i].day+sl[i].b))return i;return -1};
+
+  while(k<sl.length && PRIO.some(p=>q[p].length)){
+    k=nextFree(k);if(k<0)break;
+    
+    const topSub=PRIO.find(p=>q[p].length);
+    if(!topSub) break;
+
+    const x=q[topSub][0];
+    const j=x.split?nextFree(k+1):k;
+
+    if(j<0) break;
+
+    q[topSub].shift();
+    used.add(sl[k].day+sl[k].b);
+    tasks.push(mk(x,'a',sl[k]));
+    if(x.split){
+      used.add(sl[j].day+sl[j].b);
+      tasks.push(mk(x,'n',sl[j]));
+    }
+    k=(x.split?j:k)+1;
+  }
+
+  const ph={};
+  tasks.forEach(t=>{
+    const p=ph[t.subject]=ph[t.subject]||{a:t.day,b:t.day};
+    p.a=Math.min(p.a,t.day);
+    p.b=Math.max(p.b,t.day);
+  });
+  tasks.phases=ph;
+  return tasks;
+}
+
+function stats(T){
+  const dn={};T.forEach(t=>{dn[t.sid]=(dn[t.sid]!==false)&&!!S.done[t.id]});
+  const out={};PRIO.forEach(p=>out[p]={tot:0,dn:0,mods:{},order:[]});
+  allSess().forEach(x=>{const o=out[x.subject];if(!o)return;const m=x.mod||'General';
+    if(!o.mods[m]){o.mods[m]={tot:0,dn:0};o.order.push(m)}
+    o.tot++;o.mods[m].tot++;if(dn[x.id]){o.dn++;o.mods[m].dn++}});
+  return out;
+}
+
+function progHTML(T){
+  const st=stats(T),act=PRIO.find(p=>st[p].tot&&st[p].dn<st[p].tot);
+  const tot=PRIO.reduce((a,p)=>a+st[p].tot,0),dn=PRIO.reduce((a,p)=>a+st[p].dn,0),pc=tot?Math.round(dn/tot*100):0;
+  let h=`<div class="card" style="--c:var(--tx);margin-bottom:10px"><h4>Overall curriculum</h4><div class="sub">${dn} of ${tot} sessions complete · ${pc}%</div><div class="bar"><i style="width:${pc}%;background:var(--tx)"></i></div></div><div class="subj">`;
+  h+=PRIO.filter(p=>st[p].tot).map(p=>{
+    const o=st[p],c=Math.round(o.dn/o.tot*100),am=o.order.find(m=>o.mods[m].dn<o.mods[m].tot);
+    return `<div class="card" style="--c:${SC[p]}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h4>${p}</h4>${p===act?'<i class="bdg">Active focus</i>':''}</div>
+    <div class="sub">${o.dn} of ${o.tot} sessions · ${c}%</div><div class="bar"><i style="width:${c}%;background:var(--c)"></i></div>`+
+    o.order.map(m=>{const mm=o.mods[m],mp=Math.round(mm.dn/mm.tot*100),full=mm.dn===mm.tot;
+      const tag=full?'Complete':m===am?(p===act?'Active':'Up next'):'Queued';
+      return `<div class="mod"><span>${esc(m)} <span class="sub">${mm.dn}/${mm.tot}</span></span><i class="tag ${full?'ok':''}">${tag}</i><div class="bar"><i style="width:${mp}%;background:var(--c)"></i></div></div>`}).join('')+'</div>';
+  }).join('')+'</div>';
+  return h;
+}
+
+const vis=t=>(S.f==='All'||t.subject===S.f)&&(!S.q||(t.title+' '+t.subject).toLowerCase().includes(S.q));
+const monLabel=()=>{const d=new Date(START.getFullYear(),START.getMonth()+S.monOff,1);return MN[d.getMonth()]+' '+d.getFullYear()};
+
+function taskHTML(t){const d=!!S.done[t.id];
+  return `<label class="task ${d?'done':''}" style="--c:${SC[t.subject]}"><input type="checkbox" data-t="${esc(t.id)}" ${d?'checked':''}><span><i class="bdg" style="--c:${SC[t.subject]}">${t.subject} · ${esc(t.mod)}</i><b>${esc(t.title)}</b><em>${t.label} · ${t.m} min</em></span></label>`}
+
+function weekHTML(T){
+  const maxDay=T.length?Math.max(...T.map(t=>t.day)):30;
+  const by={};T.forEach(t=>{(by[t.day]=by[t.day]||[]).push(t)});
+  let h='<div class="week">';
+  for(let i=0;i<7;i++){
+    const d=addDays(S.wk,i),idx=dIdx(d),wd=d.getDay(),inR=idx>=0&&idx<=maxDay;
+    const hd=`<h3>${DN[wd]} ${d.getDate()} ${MN[d.getMonth()]}`;
+    if(!inR){h+=`<div class="day dim">${hd}</h3></div>`;continue}
+    if(wd===5){h+=`<div class="day rest">${hd}<span>Rest Day</span></h3><div class="sub">Full day off. Recharge & Reset.</div></div>`;continue}
+    
+    const ts=(by[idx]||[]);const done=ts.filter(t=>S.done[t.id]).length;
+    const a=ts.filter(t=>t.b==='a'&&vis(t)),n=ts.filter(t=>t.b==='n'&&vis(t));
+    
+    const nLane=wd===3
+      ? `<div class="lane off"><small>Night Off 🏃‍♂️</small><em style="color:var(--eng);font-weight:600">Running / Off Night</em></div>`
+      : `<div class="lane n"><small>${wd===4?'Night off (Pre-Friday)':'Night 12–4 AM'}</small>${n.map(taskHTML).join('')||(wd===4?'':'<em class="sub">Nothing scheduled</em>')}</div>`;
+
+    h+=`<div class="day">${hd}<span>${done}/${ts.length}</span></h3>
+    <div class="lane a"><small>Afternoon 4–8 PM</small>${a.map(taskHTML).join('')||'<em class="sub">Nothing scheduled</em>'}</div>
+    ${nLane}</div>`;
+  }
+  return h+'</div>';
+}
+
+function monthHTML(T){
+  const maxDay=T.length?Math.max(...T.map(t=>t.day)):30;
+  const by={};T.filter(vis).forEach(t=>{(by[t.day]=by[t.day]||[]).push(t)});
+  const first=new Date(START.getFullYear(),START.getMonth()+S.monOff,1),pad=first.getDay(),dim=new Date(START.getFullYear(),START.getMonth()+S.monOff+1,0).getDate();
+  let h='<div class="mon">'+DN.map(x=>`<div class="mh">${x}</div>`).join('');
+  for(let i=0;i<pad;i++)h+='<div></div>';
+  for(let n=1;n<=dim;n++){
+    const d=new Date(START.getFullYear(),START.getMonth()+S.monOff,n),idx=dIdx(d),inR=idx>=0&&idx<=maxDay;
+    if(!inR){h+=`<div class="cell x">${n}</div>`;continue}
+    const ts=by[idx]||[],dn=ts.filter(t=>S.done[t.id]).length;
+    const dots=[...new Set(ts.map(t=>t.subject))].map(s=>`<span class="dot" style="--c:${SC[s]}"></span>`).join('');
+    h+=`<button class="cell ${d.getDay()===5?'rest':''}" data-a="day" data-v="${iso(d)}"><b>${n}</b> ${d.getDay()===5?'<span class="sub">rest</span>':`<span class="sub">${dn}/${ts.length}</span>`}<div>${dots}</div></button>`;
+  }
+  return h+'</div>';
+}
+
+function hubHTML(){
+  const cards=PL.map(p=>{
+    const n=S.sessions.filter(s=>s.subject===p.subject).length;
+    const L=S.last[p.id];
+    const stMsg=L?`${L.t} · +${L.add} added`: 'No new lessons from here yet';
+    return `<div class="card" style="--c:${SC[p.subject]}"><h4>${p.name}</h4><div class="sub">${p.subject} · priority ${PRIO.indexOf(p.subject)+1}</div><a href="${p.url}" target="_blank" rel="noopener">${p.url.replace('https://','')}</a>
+    <div class="st"><i class="sd ok"></i><span>${stMsg}</span></div>
+    <div class="sub" style="margin-top:4px">${n} synced platform sessions</div>
+    <button class="btn pri noprint" style="margin-top:8px" data-a="syncOne" data-v="${p.subject}">Sync ${p.name}</button></div>`
+  }).join('');
+
+  const row=s=>`<div class="imp" style="--c:${SC[s.subject]}"><span><b>[${s.subject}]</b> ${esc(s.title)} <span class="sub">· ${s.dur} min</span></span><button class="btn dng" data-a="del" data-v="${esc(s.id)}" aria-label="Delete ${esc(s.title)}">Delete</button></div>`;
+  
+  return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px" class="noprint"><button class="btn pri" data-a="sync">${S.busy?'Checking…':'Check for new lessons'}</button><button class="btn" data-a="openSync" data-v="Physics">Add lessons by hand</button><button class="btn" data-a="exp">Export Backup</button><button class="btn" data-a="import">Import old progress</button></div>
+  <div class="sub" style="margin-bottom:10px">New lessons come from <b>lessons.json</b> in this site's repo. The page reads it automatically when you open it, at most once every 24 hours. Last check: ${S.lastCheck?new Date(S.lastCheck).toLocaleString():'never'}.</div>
+  <div class="hub">${cards}</div>
+  <h3 style="margin:18px 0 4px">Synced Platform Sessions (${S.sessions.length})</h3>
+  ${S.sessions.map(row).join('')||'<div class="sub">No extra platform sessions synced yet. Click "Sync All Platforms" to sync now.</div>'}`;
+}
+
+function phaseHTML(T){
+  const f=d=>{const x=addDays(START,d);return x.getDate()+' '+MN[x.getMonth()]};
+  return '<div class="phases">'+PRIO.filter(x=>T.phases[x]).map((x,i)=>{const p=T.phases[x],ts=T.filter(t=>t.subject===x),dn=ts.filter(t=>S.done[t.id]).length;
+    return `<div class="ph" style="--c:${SC[x]}"><b>${i+1}. ${x}</b><span>${f(p.a)} → ${f(p.b)}</span><span>${dn}/${ts.length} done</span></div>`}).join('')+'</div>'}
+
+function render(){
+  const T=plan();{const ns={};T.forEach(t=>ns[t.id]={day:t.day,b:t.b});S.sched=ns;save()}
+  const done=T.filter(t=>S.done[t.id]).length,tot=T.length,p=tot?Math.round(done/tot*100):0;
+  $('#pct').textContent=p+'%';$('#pcs').textContent=`${done} of ${tot} tasks done`;
+  $('#bar').innerHTML=Object.keys(SC).map(s=>{const n=T.filter(t=>t.subject===s&&S.done[t.id]).length;return `<i style="width:${tot?n/tot*100:0}%;background:${SC[s]}" title="${s}: ${n}"></i>`}).join('');
+  
+  $('#meta').textContent=`Starting ${DN[START.getDay()]}, ${START.getDate()} ${MN[START.getMonth()]} ${START.getFullYear()} · Open until last session · Priority: Physics → Chemistry → Math → Arabic → English`;
+  const tab=(v,l)=>`<button class="btn ${S.view===v?'on':''}" data-a="view" data-v="${v}">${l}</button>`;
+  $('#ctl').innerHTML=tab('week','Week')+tab('month','Month')+tab('prog','Progress')+tab('hub','Platform hub')+
+    `<span style="width:8px"></span>`+['All',...Object.keys(SC)].map(s=>`<button class="btn chip ${S.f===s?'on':''}" style="--c:${SC[s]||'var(--mut)'}" data-a="flt" data-v="${s}">${s}</button>`).join('')+
+    `<input class="in grow" id="q" type="search" placeholder="Search sessions" value="${esc(S.q)}" style="min-width:140px"><button class="btn pri" data-a="sync" ${S.busy?'disabled':''}>${S.busy?'Checking…':'Check for new lessons'}</button><button class="btn" data-a="add">Add single task</button><button class="btn" data-a="import">Import old progress</button>`+
+    `<label class="sub" style="display:flex;gap:6px;align-items:center;margin:0">Start date <input class="in" id="sd" type="date" value="${iso(START)}"></label>`;
+  
+  let h='';
+  if(S.view==='week'||S.view==='month')h+=phaseHTML(T);
+  if(S.view==='week'){
+    h+=`<div class="nav noprint"><button class="btn" data-a="nav" data-v="-1">‹</button>Week of ${S.wk.getDate()} ${MN[S.wk.getMonth()]}<button class="btn" data-a="nav" data-v="1">›</button></div>`+weekHTML(T);
+  }else if(S.view==='month'){
+    h+=`<div class="nav noprint"><button class="btn" data-a="nav" data-v="-1">‹</button>${monLabel()}<button class="btn" data-a="nav" data-v="1">›</button></div>`+monthHTML(T);
+  }else if(S.view==='prog')h+=progHTML(T);else h+=hubHTML();
+  $('#main').innerHTML=h;
+}
+
+async function syncAll(targetSubject = null){
+  if(S.busy)return;
+  S.busy=true;render();
+  toast('Reading the lesson list...','info');
+  const stamp=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  try{
+    const res=await fetch(LESSONS_URL+'?t='+Date.now(),{cache:'no-store'});
+    if(!res.ok) throw new Error('lessons.json returned '+res.status);
+    const data=await res.json();
+    const list=Array.isArray(data)?data:(data.lessons||[]);
+    let addedCount=0;
+    list.forEach(l=>{
+      if(!l||!l.title)return;
+      if(targetSubject && l.subject!==targetSubject)return;
+      const exists=allSess().some(s=>s.id===l.id||norm(s.title)===norm(l.title));
+      if(exists)return;
+      S.sessions.push({id:l.id||('new-'+Date.now()+'-'+addedCount),title:l.title,subject:l.subject||'Physics',dur:+l.dur||120,mod:l.mod||'General',src:'import',split:l.split!==false});
+      addedCount++;
+      const plat=PL.find(p=>p.subject===(l.subject||'Physics'));
+      if(plat){const prev=S.last[plat.id];S.last[plat.id]={t:stamp,add:(prev&&prev.t===stamp?prev.add:0)+1};}
+    });
+    S.lastCheck=Date.now();
+    S.busy=false;save();render();
+    toast(addedCount>0?`Added ${addedCount} new lesson(s) to the schedule.`:'No new lessons yet. Everything in the list is already scheduled.');
+  }catch(e){
+    S.busy=false;render();
+    toast('Could not read the lesson list ('+e.message+'). The rest of the page still works.','warn');
+  }
+}
+
+function removeSess(id){S.sessions=S.sessions.filter(s=>s.id!==id);delete S.done[id+':a'];delete S.done[id+':n']}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+  if(a==='view')S.view=v;
+  else if(a==='flt')S.f=v;
+  else if(a==='nav'){if(S.view==='week')S.wk=addDays(S.wk,7*v);else S.monOff+=+v}
+  else if(a==='day'){const [y,m,d]=v.split('-').map(Number);const dt=new Date(y,m-1,d);S.wk=addDays(dt,-dt.getDay());if(dIdx(S.wk)<0)S.wk=new Date(START);S.view='week'}
+  else if(a==='sync'){syncAll();return}
+  else if(a==='syncOne'){syncAll(v);return}
+  else if(a==='openSync'){$('#wSubj').value=v||'Physics';$('#wT').value='';$('#wDlg').showModal();return}
+  else if(a==='del'){removeSess(v);save();toast('تم حذف الحصة','warn')}
+  else if(a==='add'){$('#fN').value='';$('#fM').value='';$('#dlg').showModal();return}
+  else if(a==='exp'){$('#xTx').value=JSON.stringify(S,null,2);$('#xDlg').showModal();return}
+  else if(a==='import'){$('#iT').value='';$('#iDlg').showModal();return}
+  else if(a==='close'){$('#'+v).close();return}
+  render();
+});
+
+document.addEventListener('change',e=>{
+  if(e.target && e.target.id==='sd' && e.target.value){
+    const p=e.target.value.split('-').map(Number);
+    START=new Date(p[0],p[1]-1,p[2]);S.start=iso(START);S.wk=START;S.monOff=0;
+    save();render();
+    toast('Schedule now starts '+DN[START.getDay()]+' '+p[2]+'/'+p[1]+'/'+p[0]);
+    return;
+  }
+  const c=e.target.closest('[data-t]');if(!c)return;const id=c.dataset.t;
+  if(c.checked){S.done[id]=1;toast('تم إنجاز المهمة')}else{delete S.done[id];toast('تم إلغاء التحديد','info')}
+  save();render();
+});
+
+$('#fS').innerHTML=Object.keys(SC).map(s=>`<option>${s}</option>`).join('');
+$('#wSubj').innerHTML=Object.keys(SC).map(s=>`<option>${s}</option>`).join('');
+
+$('#fC').onclick=()=>$('#dlg').close();
+$('#fOK').onclick=()=>{
+  const title=$('#fN').value.trim(),subject=$('#fS').value,dur=Math.min(240,Math.max(15,+$('#fD').value||90));
+  if(!title){toast('أدخل اسم الحصة أولاً','warn');return}
+  const id='man-'+Date.now();S.sessions.push({id,title,subject,dur,mod:$('#fM').value.trim()||'General',src:'manual',split:$('#fA').checked});
+  save();$('#dlg').close();render();toast(`تمت إضافة الحصة إلى قائمة ${subject}`);
+};
+
+$('#wSyncBtn').onclick=()=>{
+  const text=$('#wT').value.trim(), subject=$('#wSubj').value;
+  if(!text){toast('أدخل أسماء الدروس أولاً','warn');return}
+  const lines=text.split(/\r?\n/).filter(l=>l.trim());
+  let added=0;
+  lines.forEach((line,idx)=>{
+    const parts=line.split('|').map(x=>x.trim());
+    const title=parts[0];
+    const dur=parts[1]?parseInt(parts[1]):120;
+    const mod=parts[2]||'Chapter 2';
+    if(title){
+      const id='man-import-'+subject.toLowerCase()+'-'+Date.now()+'-'+idx;
+      if(!allSess().some(s=>norm(s.title)===norm(title))){
+        S.sessions.push({id,title,subject,dur,mod,src:'import',split:true});
+        added++;
+      }
+    }
+  });
+  save();$('#wDlg').close();render();
+  toast(added > 0 ? `تمت إضافة ${added} حصة جديدة!` : `جميع الحصص المكتوبة موجودة مسبقاً.`);
+};
+
+document.addEventListener('input',e=>{if(e.target && e.target.id==='q'){S.q=e.target.value.toLowerCase();render()}});
+
+$('#iOK').onclick=()=>{
+  let d;
+  try{ d=JSON.parse($('#iT').value.trim()); }catch(e){ toast('That is not the backup text. Copy the whole JSON from Export Backup.','warn'); return; }
+  let ns=0,nd=0;
+  (d.sessions||[]).forEach(s=>{
+    if(!s||!s.title)return;
+    if(!allSess().some(x=>x.id===s.id||norm(x.title)===norm(s.title))){
+      S.sessions.push({id:s.id||('imp-'+Date.now()+'-'+ns),title:s.title,subject:s.subject||'Physics',dur:+s.dur||120,mod:s.mod||'General',src:'import',split:s.split!==false});
+      ns++;
+    }
+  });
+  Object.keys(d.done||{}).forEach(k=>{ if(!S.done[k]){S.done[k]=1;nd++;} });
+  if(d.last&&typeof d.last==='object'){Object.keys(d.last).forEach(k=>{S.last[k]=d.last[k]})}
+  save();$('#iDlg').close();render();
+  toast('Imported '+ns+' extra lesson(s) and '+nd+' ticked task(s).');
+};
+
+load();
+render();
+if(Date.now()-(S.lastCheck||0)>864e5){ syncAll(); }
+</script>
+</body>
+</html>

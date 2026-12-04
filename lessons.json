@@ -1,0 +1,5 @@
+{
+  "updated": "2026-12-04",
+  "how_to_add": "Add one object per newly released lesson to the lessons array. id must be unique. subject must be one of: Physics, Chemistry, Math, Arabic, English. dur is minutes. split=true turns the lesson into two tasks (concept + homework).",
+  "lessons": []
+}
