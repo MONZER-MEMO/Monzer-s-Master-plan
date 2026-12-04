@@ -121,10 +121,17 @@ def english_englishawy():
     d = http("https://api.mrenglishawy.com/contents/getCourseContent",
              {"scope": "month", "id": int(ENGLISHAWY_PLAN)})
     out = []
+    seen_titles = set()
     for c in (d.get("data") or {}).get("contents", []):
         title = (c.get("title") or "").strip()
         if not title:
             continue
+        # two lectures can share a title (same wording in two units); keep them distinct
+        if title.lower() in seen_titles:
+            extra = (c.get("description") or "").strip()
+            if extra:
+                title = "%s (%s)" % (title, extra[:60])
+        seen_titles.add(title.lower())
         dur = 60
         m = re.match(r"^(\d+):(\d\d):(\d\d)$", c.get("duration") or "")
         if m:
