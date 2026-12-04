@@ -175,6 +175,11 @@ def main(path="lessons.json"):
         added += new_here
         status[name] = "%d found, %d new" % (len(found), new_here)
 
+    if added == 0 and existing:
+        print("nothing new today (%d lessons already listed)" % len(existing))
+        print("sources:", status)
+        return
+
     existing.sort(key=lambda l: (SUBJECT_ORDER.index(l["subject"]) if l.get("subject") in SUBJECT_ORDER else 99,
                                  l.get("title", "")))
     doc = {
