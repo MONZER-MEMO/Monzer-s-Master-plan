@@ -1,0 +1,36 @@
+name: Update lessons
+
+# Reads the teachers' public pages once a day and adds any lesson that is not
+# in lessons.json yet. Nothing is ever removed, so lessons he added by hand stay.
+on:
+  schedule:
+    - cron: "0 18 * * *" # 18:00 UTC = 20:00 in Cairo
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Collect released lessons
+        run: python tools/fetch_lessons.py lessons.json
+
+      - name: Commit if anything is new
+        run: |
+          if git diff --quiet -- lessons.json; then
+            echo "No new lessons today."
+            exit 0
+          fi
+          git config user.name "lesson-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add lessons.json
+          git commit -m "Add newly released lessons"
+          git push
