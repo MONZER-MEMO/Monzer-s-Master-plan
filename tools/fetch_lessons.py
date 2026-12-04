@@ -185,6 +185,8 @@ def main(path="lessons.json"):
     if added == 0 and existing:
         print("nothing new today (%d lessons already listed)" % len(existing))
         print("sources:", status)
+        if any(v.startswith("failed") for v in status.values()):
+            sys.exit(1)
         return
 
     existing.sort(key=lambda l: (SUBJECT_ORDER.index(l["subject"]) if l.get("subject") in SUBJECT_ORDER else 99,
@@ -204,6 +206,9 @@ def main(path="lessons.json"):
     print("added %d new lessons, total %d" % (added, len(existing)))
     print("per subject:", counts)
     print("sources:", status)
+    # a red run in the Actions tab is how a broken source gets noticed
+    if any(v.startswith("failed") for v in status.values()):
+        sys.exit(1)
 
 
 if __name__ == "__main__":
