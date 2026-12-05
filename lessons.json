@@ -2,11 +2,11 @@
   "updated": "2026-12-05",
   "how_to_add": "Add one object per newly released lesson to the lessons array. id must be unique. subject must be one of: Physics, Chemistry, Math, Arabic, English. dur is minutes. split=true turns the lesson into two tasks (concept + homework).",
   "sources": {
-    "Physics (Nawar Academy)": "6 found, 6 new",
-    "Chemistry (Ednuva)": "1 found, 1 new",
-    "Math (Mr. Fady Nabil)": "24 found, 24 new",
-    "English (Mr. El-Englishawy)": "27 found, 27 new",
-    "Arabic (Bassthalk · Mohamed Salah)": "12 found, 12 new (public course page, added by hand; Cloudflare blocks the daily job)"
+    "Physics (Nawar Academy)": "6 found, 0 new",
+    "Chemistry (Ednuva)": "2 found, 1 new",
+    "Math (Mr. Fady Nabil)": "24 found, 0 new",
+    "English (Mr. El-Englishawy)": "28 found, 1 new",
+    "Arabic (Bassthalk)": "skipped: blocked: Cloudflare challenge page (needs a browser)"
   },
   "lessons": [
     {
@@ -77,6 +77,13 @@
       "title": "Chemistry · Classwork Lesson Two Chapter Two",
       "subject": "Chemistry",
       "dur": 150,
+      "mod": "Lectures"
+    },
+    {
+      "id": "chem-edn-5e659b06-582e-4851-8bf6-4717f0a83b6b",
+      "title": "Chemistry · Revision Chapter Two (Questions)",
+      "subject": "Chemistry",
+      "dur": 120,
       "mod": "Lectures"
     },
     {
@@ -392,6 +399,13 @@
       "title": "English · المحاضرة الثالثة - كلمات الوحدة الثانية الجزء الثاني",
       "subject": "English",
       "dur": 185,
+      "mod": "Term 1"
+    },
+    {
+      "id": "eng-engy-728492",
+      "title": "English · المحاضرة الثالثة - كلمات الوحدة الخامسة - الجزء الثاني",
+      "subject": "English",
+      "dur": 150,
       "mod": "Term 1"
     },
     {
