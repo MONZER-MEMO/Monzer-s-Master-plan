@@ -35,6 +35,12 @@ def http(url, data=None):
         return json.loads(r.read().decode("utf-8", "replace"))
 
 
+def http_text(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
+    with urllib.request.urlopen(req, timeout=45) as r:
+        return r.read().decode("utf-8", "replace")
+
+
 def physics_nawar():
     """Nawar Academy's public feed: 8 showcase lectures of the 3rd stage."""
     d = http("https://api.nawaracademy.com/api/randomlecture")
@@ -146,11 +152,41 @@ def english_englishawy():
     return out
 
 
+def arabic_bassthalk():
+    """Bassthalk's public course page for 3rd secondary Arabic (course 1730).
+
+    The page sits behind Cloudflare, so a plain HTTP client is usually answered
+    with a challenge page instead of the course. This source is optional: when it
+    is blocked the daily job stays green and keeps the lessons already listed.
+    """
+    html = http_text("https://bassthalk.com/course/1730")
+    if "المحاضرة" not in html:
+        raise RuntimeError("blocked: Cloudflare challenge page (needs a browser)")
+    out = []
+    seen = set()
+    for m in re.finditer(r"الـ?محاضرة\s+ال(ـ)?(أولى|ثانية|ثالثة|رابعة|خامسة|سادسة|سابعة|ثامنة|تاسعة|عاشرة|حادية عشرة|ثانية عشرة)", html):
+        t = " ".join(m.group(0).split())
+        if t in seen:
+            continue
+        seen.add(t)
+        n = len(out) + 1
+        out.append({
+            "id": "ara-bass-%d" % n,
+            "title": "Arabic · %s" % t,
+            "subject": "Arabic",
+            "dur": 120,
+            "mod": "Bassthalk · Term 1",
+        })
+    return out
+
+
+# (label, collector, required) - an optional source that is blocked stays quiet
 SOURCES = [
-    ("Physics (Nawar Academy)", physics_nawar),
-    ("Chemistry (Ednuva)", chemistry_ednuva),
-    ("Math (Mr. Fady Nabil)", math_fady),
-    ("English (Mr. El-Englishawy)", english_englishawy),
+    ("Physics (Nawar Academy)", physics_nawar, True),
+    ("Chemistry (Ednuva)", chemistry_ednuva, True),
+    ("Math (Mr. Fady Nabil)", math_fady, True),
+    ("English (Mr. El-Englishawy)", english_englishawy, True),
+    ("Arabic (Bassthalk)", arabic_bassthalk, False),
 ]
 
 
@@ -165,12 +201,15 @@ def main(path="lessons.json"):
 
     status = {}
     added = 0
-    for name, fn in SOURCES:
+    required_failed = False
+    for name, fn, required in SOURCES:
         try:
             found = fn()
         except Exception as e:  # a broken source must not stop the others
-            status[name] = "failed: %s" % e
+            status[name] = ("failed: %s" if required else "skipped: %s") % e
             print("source failed:", name, e, file=sys.stderr)
+            if required:
+                required_failed = True
             continue
         new_here = 0
         for l in found:
@@ -185,7 +224,7 @@ def main(path="lessons.json"):
     if added == 0 and existing:
         print("nothing new today (%d lessons already listed)" % len(existing))
         print("sources:", status)
-        if any(v.startswith("failed") for v in status.values()):
+        if required_failed:
             sys.exit(1)
         return
 
@@ -207,7 +246,7 @@ def main(path="lessons.json"):
     print("per subject:", counts)
     print("sources:", status)
     # a red run in the Actions tab is how a broken source gets noticed
-    if any(v.startswith("failed") for v in status.values()):
+    if required_failed:
         sys.exit(1)
 
 

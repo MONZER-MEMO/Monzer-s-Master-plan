@@ -1,11 +1,12 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "how_to_add": "Add one object per newly released lesson to the lessons array. id must be unique. subject must be one of: Physics, Chemistry, Math, Arabic, English. dur is minutes. split=true turns the lesson into two tasks (concept + homework).",
   "sources": {
     "Physics (Nawar Academy)": "6 found, 6 new",
     "Chemistry (Ednuva)": "1 found, 1 new",
     "Math (Mr. Fady Nabil)": "24 found, 24 new",
-    "English (Mr. El-Englishawy)": "27 found, 27 new"
+    "English (Mr. El-Englishawy)": "27 found, 27 new",
+    "Arabic (Bassthalk · Mohamed Salah)": "12 found, 12 new (public course page, added by hand; Cloudflare blocks the daily job)"
   },
   "lessons": [
     {
@@ -55,6 +56,27 @@
       "title": "Chemistry · Classwork Lesson Five Chapter Two",
       "subject": "Chemistry",
       "dur": 120,
+      "mod": "Lectures"
+    },
+    {
+      "id": "chem-edn-d89c76d6-d72b-4e5f-9685-0ae0a1e26489",
+      "title": "Chemistry · Classwork Lesson Four Chapter Two",
+      "subject": "Chemistry",
+      "dur": 120,
+      "mod": "Lectures"
+    },
+    {
+      "id": "chem-edn-aaf5776e-c04b-4394-b8c9-5d2623bbfa3c",
+      "title": "Chemistry · Classwork Lesson Three Chapter Two",
+      "subject": "Chemistry",
+      "dur": 120,
+      "mod": "Lectures"
+    },
+    {
+      "id": "chem-edn-9f9207c0-d7c2-4007-bdf7-9a34d4d9199b",
+      "title": "Chemistry · Classwork Lesson Two Chapter Two",
+      "subject": "Chemistry",
+      "dur": 150,
       "mod": "Lectures"
     },
     {
@@ -224,6 +246,90 @@
       "subject": "Math",
       "dur": 110,
       "mod": "Solid geometry"
+    },
+    {
+      "id": "ara-bass-1",
+      "title": "Arabic · المحاضرة الأولى - نحو: المبتدأ والخبر · أدب: المدرسة الكلاسيكية",
+      "subject": "Arabic",
+      "dur": 120,
+      "mod": "Bassthalk · Term 1"
+    },
+    {
+      "id": "ara-bass-9",
+      "title": "Arabic · المحاضرة التاسعة - النحو: المصدر المؤول، اسم المرة والهيئة",
+      "subject": "Arabic",
+      "dur": 120,
+      "mod": "Bassthalk · Term 1"
+    },
+    {
+      "id": "ara-bass-3",
+      "title": "Arabic · المحاضرة الثالثة - نحو: إن وأخواتها · بلاغة: التشبيه · نصوص",
+      "subject": "Arabic",
+      "dur": 120,
+      "mod": "Bassthalk · Term 1"
+    },
+    {
+      "id": "ara-bass-8",
+      "title": "Arabic · المحاضرة الثامنة - النحو: المصدر الصريح والصناعي · الأدب",
+      "subject": "Arabic",
+      "dur": 120,
+      "mod": "Bassthalk · Term 1"
+    },
+    {
+      "id": "ara-bass-2",
+      "title": "Arabic · المحاضرة الثانية - نحو: كان وأخواتها، كاد وأخواتها",
+      "subject": "Arabic",
+      "dur": 120,
+      "mod": "Bassthalk · Term 1"
+    },
+    {
+      "id": "ara-bass-12",
+      "title": "Arabic · المحاضرة الثانية عشرة - النحو: همزة القطع والوصل والمتوسطة",
+      "subject": "Arabic",
+      "dur": 120,
+      "mod": "Bassthalk · Term 1"
+    },
+    {
+      "id": "ara-bass-11",
+      "title": "Arabic · المحاضرة الحادية عشرة - النحو: المقصور والمنقوص والممدود · الأدب",
+      "subject": "Arabic",
+      "dur": 120,
+      "mod": "Bassthalk · Term 1"
+    },
+    {
+      "id": "ara-bass-5",
+      "title": "Arabic · المحاضرة الخامسة - نحو: المحل الإعرابي للجمل، الضمائر · بلاغة",
+      "subject": "Arabic",
+      "dur": 120,
+      "mod": "Bassthalk · Term 1"
+    },
+    {
+      "id": "ara-bass-4",
+      "title": "Arabic · المحاضرة الرابعة - تنبيه: تسليم الواجب غير متاح",
+      "subject": "Arabic",
+      "dur": 120,
+      "mod": "Bassthalk · Term 1"
+    },
+    {
+      "id": "ara-bass-7",
+      "title": "Arabic · المحاضرة السابعة - النحو: اسم التفضيل، اسم الآلة · البلاغة",
+      "subject": "Arabic",
+      "dur": 120,
+      "mod": "Bassthalk · Term 1"
+    },
+    {
+      "id": "ara-bass-6",
+      "title": "Arabic · المحاضرة السادسة - النحو: المشتقات العاملة · النصوص",
+      "subject": "Arabic",
+      "dur": 120,
+      "mod": "Bassthalk · Term 1"
+    },
+    {
+      "id": "ara-bass-10",
+      "title": "Arabic · المحاضرة العاشرة - النحو: اسم الزمان والمكان، المصدر الميمي",
+      "subject": "Arabic",
+      "dur": 120,
+      "mod": "Bassthalk · Term 1"
     },
     {
       "id": "eng-engy-721744",
