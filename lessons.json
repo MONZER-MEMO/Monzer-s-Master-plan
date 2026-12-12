@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-12",
   "how_to_add": "Add one object per newly released lesson to the lessons array. id must be unique. subject must be one of: Physics, Chemistry, Math, Arabic, English. dur is minutes. split=true turns the lesson into two tasks (concept + homework).",
   "sources": {
     "Physics (Nawar Academy)": "6 found, 0 new",
-    "Chemistry (Ednuva)": "2 found, 1 new",
-    "Math (Mr. Fady Nabil)": "26 found, 0 new",
-    "English (Mr. El-Englishawy)": "29 found, 1 new",
+    "Chemistry (Ednuva)": "3 found, 1 new",
+    "Math (Mr. Fady Nabil)": "27 found, 1 new",
+    "English (Mr. El-Englishawy)": "29 found, 0 new",
     "Arabic (Bassthalk)": "skipped: blocked: Cloudflare challenge page (needs a browser)"
   },
   "lessons": [
@@ -61,6 +61,13 @@
     {
       "id": "chem-edn-d89c76d6-d72b-4e5f-9685-0ae0a1e26489",
       "title": "Chemistry · Classwork Lesson Four Chapter Two",
+      "subject": "Chemistry",
+      "dur": 120,
+      "mod": "Lectures"
+    },
+    {
+      "id": "chem-edn-8bd4dacd-8545-4aa4-a790-fb768c87e502",
+      "title": "Chemistry · Classwork Lesson One Chapter Three",
       "subject": "Chemistry",
       "dur": 120,
       "mod": "Lectures"
@@ -271,6 +278,13 @@
     {
       "id": "math-fady-378",
       "title": "Math · Statics 2027 · Lecture 1",
+      "subject": "Math",
+      "dur": 110,
+      "mod": "Statics 2027"
+    },
+    {
+      "id": "math-fady-379",
+      "title": "Math · Statics 2027 · Lecture 2",
       "subject": "Math",
       "dur": 110,
       "mod": "Statics 2027"
