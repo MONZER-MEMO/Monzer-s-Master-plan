@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "how_to_add": "Add one object per newly released lesson to the lessons array. id must be unique. subject must be one of: Physics, Chemistry, Math, Arabic, English. dur is minutes. split=true turns the lesson into two tasks (concept + homework).",
   "sources": {
     "Physics (Nawar Academy)": "6 found, 0 new",
-    "Chemistry (Ednuva)": "3 found, 1 new",
-    "Math (Mr. Fady Nabil)": "27 found, 1 new",
-    "English (Mr. El-Englishawy)": "29 found, 0 new",
+    "Chemistry (Ednuva)": "4 found, 1 new",
+    "Math (Mr. Fady Nabil)": "27 found, 0 new",
+    "English (Mr. El-Englishawy)": "30 found, 1 new",
     "Arabic (Bassthalk)": "skipped: blocked: Cloudflare challenge page (needs a browser)"
   },
   "lessons": [
@@ -98,6 +98,13 @@
       "title": "Chemistry · Revision Chapter Two (Questions)",
       "subject": "Chemistry",
       "dur": 120,
+      "mod": "Lectures"
+    },
+    {
+      "id": "chem-edn-647f4d4f-fb2d-4650-b421-81f609a47330",
+      "title": "Chemistry · Summary Chapter Three 2027",
+      "subject": "Chemistry",
+      "dur": 100,
       "mod": "Lectures"
     },
     {
@@ -558,6 +565,13 @@
     {
       "id": "eng-engy-723155",
       "title": "English · محاكاة امتحان شامل على الوحدة الثانية",
+      "subject": "English",
+      "dur": 120,
+      "mod": "Term 1"
+    },
+    {
+      "id": "eng-engy-729097",
+      "title": "English · محاكاة امتحان شامل على الوحدة الخامسة",
       "subject": "English",
       "dur": 120,
       "mod": "Term 1"
