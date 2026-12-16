@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-16",
   "how_to_add": "Add one object per newly released lesson to the lessons array. id must be unique. subject must be one of: Physics, Chemistry, Math, Arabic, English. dur is minutes. split=true turns the lesson into two tasks (concept + homework).",
   "sources": {
     "Physics (Nawar Academy)": "6 found, 0 new",
     "Chemistry (Ednuva)": "4 found, 1 new",
     "Math (Mr. Fady Nabil)": "27 found, 0 new",
-    "English (Mr. El-Englishawy)": "30 found, 1 new",
+    "English (Mr. El-Englishawy)": "31 found, 1 new",
     "Arabic (Bassthalk)": "skipped: blocked: Cloudflare challenge page (needs a browser)"
   },
   "lessons": [
@@ -89,6 +89,13 @@
     {
       "id": "chem-edn-03c5901b-dc2d-45d8-b365-40247fe1de6c",
       "title": "Chemistry · Lesson One Chapter Three",
+      "subject": "Chemistry",
+      "dur": 100,
+      "mod": "Lectures"
+    },
+    {
+      "id": "chem-edn-c3bae802-94d2-446c-869e-1adb0ad0eee1",
+      "title": "Chemistry · Lesson Two Chapter Three",
       "subject": "Chemistry",
       "dur": 100,
       "mod": "Lectures"
@@ -413,6 +420,13 @@
       "title": "English · المحاضرة الأولى - كلمات الوحدة الخامسة - الجزء الأول",
       "subject": "English",
       "dur": 155,
+      "mod": "Term 1"
+    },
+    {
+      "id": "eng-engy-729332",
+      "title": "English · المحاضرة الأولى - كلمات الوحدة السادسة الجزء الأول",
+      "subject": "English",
+      "dur": 182,
       "mod": "Term 1"
     },
     {
