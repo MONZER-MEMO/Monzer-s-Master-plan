@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-22",
   "how_to_add": "Add one object per newly released lesson to the lessons array. id must be unique. subject must be one of: Physics, Chemistry, Math, Arabic, English. dur is minutes. split=true turns the lesson into two tasks (concept + homework).",
   "sources": {
     "Physics (Nawar Academy)": "6 found, 0 new",
-    "Chemistry (Ednuva)": "5 found, 0 new",
-    "Math (Mr. Fady Nabil)": "28 found, 0 new",
-    "English (Mr. El-Englishawy)": "32 found, 1 new",
-    "Arabic (Bassthalk)": "skipped: HTTP Error 403: Forbidden"
+    "Chemistry (Ednuva)": "3 found, 0 new",
+    "Math (Mr. Fady Nabil)": "29 found, 1 new",
+    "English (Mr. El-Englishawy)": "32 found, 0 new",
+    "Arabic (Bassthalk)": "skipped: blocked: Cloudflare challenge page (needs a browser)"
   },
   "lessons": [
     {
@@ -320,6 +320,13 @@
     {
       "id": "math-fady-381",
       "title": "Math · Statics 2027 · Lecture 3",
+      "subject": "Math",
+      "dur": 110,
+      "mod": "Statics 2027"
+    },
+    {
+      "id": "math-fady-389",
+      "title": "Math · Statics 2027 · Lecture 4",
       "subject": "Math",
       "dur": 110,
       "mod": "Statics 2027"
