@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "how_to_add": "Add one object per newly released lesson to the lessons array. id must be unique. subject must be one of: Physics, Chemistry, Math, Arabic, English. dur is minutes. split=true turns the lesson into two tasks (concept + homework).",
   "sources": {
     "Physics (Nawar Academy)": "6 found, 0 new",
     "Chemistry (Ednuva)": "3 found, 0 new",
-    "Math (Mr. Fady Nabil)": "29 found, 1 new",
-    "English (Mr. El-Englishawy)": "32 found, 0 new",
+    "Math (Mr. Fady Nabil)": "30 found, 1 new",
+    "English (Mr. El-Englishawy)": "33 found, 1 new",
     "Arabic (Bassthalk)": "skipped: blocked: Cloudflare challenge page (needs a browser)"
   },
   "lessons": [
@@ -332,6 +332,13 @@
       "mod": "Statics 2027"
     },
     {
+      "id": "math-fady-391",
+      "title": "Math · Statics 2027 · Lecture 5",
+      "subject": "Math",
+      "dur": 110,
+      "mod": "Statics 2027"
+    },
+    {
       "id": "ara-bass-1",
       "title": "Arabic · المحاضرة الأولى - نحو: المبتدأ والخبر · أدب: المدرسة الكلاسيكية",
       "subject": "Arabic",
@@ -469,6 +476,13 @@
       "title": "English · المحاضرة الثالثة - كلمات الجزء الثاني",
       "subject": "English",
       "dur": 165,
+      "mod": "Term 1"
+    },
+    {
+      "id": "eng-engy-730091",
+      "title": "English · المحاضرة الثالثة - كلمات الجزء الثاني (Vocab Part Two)",
+      "subject": "English",
+      "dur": 105,
       "mod": "Term 1"
     },
     {
